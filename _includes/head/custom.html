@@ -2,6 +2,18 @@
 
 <!-- start custom head snippets -->
 
+{% if site.moved_to %}
+<!-- Preserve old bookmarks while the new site uses the same page paths. -->
+<meta http-equiv="refresh" content="0;url={{ site.moved_to }}{{ page.url | replace: 'index.html', '' }}">
+<script>
+  (function () {
+    if (window.location.hostname === 'benjizhang.github.io') {
+      window.location.replace({{ site.moved_to | jsonify }} + window.location.pathname + window.location.search + window.location.hash);
+    }
+  }());
+</script>
+{% endif %}
+
 <link rel="apple-touch-icon" sizes="72x72" href="{{ base_path }}/images/apple-touch-icon-72x72.png?v=20201130">
 <link rel="apple-touch-icon" sizes="114x114" href="{{ base_path }}/images/apple-touch-icon-114x114.png?v=20201130">
 <link rel="apple-touch-icon" sizes="120x120" href="{{ base_path }}/images/apple-touch-icon-120x120.png?v=20201130">
